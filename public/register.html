@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register as a donor — BloodLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="register.css">
+  <link rel="stylesheet" href="modern.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><span>♥</span> BloodLink</a>
+    <nav><a href="index.html#find">Find blood</a><a href="index.html#helper">Donation helper</a></nav>
+    <a class="nav-button" href="index.html">Back to home</a>
+  </header>
+  <main class="register-main">
+    <section class="register-intro">
+      <p class="eyebrow">GIVE THE GIFT OF LIFE</p>
+      <h1>Join the donor directory.</h1>
+        <p>Enter your details below. When someone searches for blood in your area, your registration can help them find support quickly.</p>
+      <div class="registration-points">
+        <p><span>01</span><strong>Quick to join</strong><br>Only the essentials are needed.</p>
+        <p><span>02</span><strong>Help locally</strong><br>Be discoverable in your district and area.</p>
+          <p><span>03</span><strong>Direct contact</strong><br>People searching the directory can see your phone number and contact you.</p>
+      </div>
+    </section>
+    <section class="register-card">
+      <h2>Register as a donor</h2>
+      <p class="form-note">Fields marked * are required</p>
+      <form id="registration-form">
+        <div class="two-cols">
+          <label>Full name *<input name="name" required placeholder="Your full name"></label>
+          <label>Phone / WhatsApp *<input name="phone" required placeholder="01XXXXXXXXX" autocomplete="tel"></label>
+        </div>
+        <div class="two-cols">
+          <label>Blood group *<select name="bloodGroup" id="registration-group" required></select></label>
+          <label>District *<select name="district" id="registration-district" required></select></label>
+        </div>
+        <label>Area / subdistrict <select name="subdistrict" id="registration-subdistrict" disabled></select></label>
+        <label>Last donation date <input type="date" name="lastDonation"></label>
+        <p class="privacy-note">By registering, your phone number will be visible in donor search results so people who need blood can contact you.</p>
+        <button class="primary-button full" type="submit">Add me to the directory <span>→</span></button>
+        <p id="registration-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script src="register.js"></script>
+</body>
+</html>

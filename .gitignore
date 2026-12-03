@@ -1,0 +1,8 @@
+# Real environment variables and credentials
+.env
+.env.local
+.env.*.local
+
+# Dependencies and local operating-system files
+node_modules/
+.DS_Store

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloodLink — Find blood nearby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="helper.css">
+  <link rel="stylesheet" href="modern.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><span>♥</span> BloodLink</a>
+    <nav><a href="#find">Find blood</a><a href="#helper">Donation helper</a><a href="#donate">Become a donor</a></nav>
+    <a class="nav-button" href="#donate">Register as donor</a>
+  </header>
+  <main id="top">
+    <dialog class="donor-prompt" id="donor-prompt" aria-labelledby="donor-prompt-title" aria-describedby="donor-prompt-message">
+      <button class="donor-prompt-close" type="button" aria-label="Close invitation">×</button>
+      <p class="eyebrow">A LITTLE HELP CAN SAVE A LIFE</p>
+      <h2 id="donor-prompt-title">Can you donate blood?</h2>
+      <p class="donor-prompt-message" id="donor-prompt-message">If you’re eligible to donate, join our donor directory and help people nearby find a donor when they need one.</p>
+      <div class="donor-prompt-actions">
+        <a class="donor-prompt-primary" href="register.html">Register as a donor <span aria-hidden="true">→</span></a>
+        <button class="donor-prompt-secondary" type="button" data-dismiss>Maybe later</button>
+      </div>
+    </dialog>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR COMMUNITY CAN HELP</p>
+        <h1>Find the right blood <em>when it matters.</em></h1>
+        <p class="intro">Search available blood donors near you by blood group, district, and subdistrict. A little connection can save a life.</p>
+        <a class="primary-button" href="#find">Find a donor <span>→</span></a>
+      </div>
+      <div class="hero-art">
+        <div class="pulse pulse-one"></div><div class="pulse pulse-two"></div><div class="drop">♥</div>
+        <div class="art-caption"><strong>Every donor counts</strong><br><span>One donation can help up to 3 lives.</span></div>
+      </div>
+    </section>
+    <section class="search-section" id="find">
+      <div class="section-title">
+        <p class="eyebrow">DONOR DIRECTORY</p><h2>Find blood near you</h2>
+        <p>Choose what you need. We’ll show available community donors.</p>
+      </div>
+      <form id="search-form" class="search-panel">
+        <label>Blood group<select id="bloodGroup" name="bloodGroup"></select></label>
+        <label>District<select id="district" name="district"></select></label>
+        <label>Subdistrict<select id="subdistrict" name="subdistrict" disabled></select></label>
+        <button class="search-button" type="submit">Search donors <span>→</span></button>
+      </form>
+      <div class="results-top"><span id="result-summary" role="status" aria-live="polite">Available donors in our directory</span><span class="live"><i></i> Live availability</span></div>
+      <div id="results" class="donor-grid"></div>
+    </section>
+    <section class="helper-section" id="helper">
+      <div class="helper-intro">
+        <p class="eyebrow">DONATION HELPER</p><h2>Understand your donation</h2>
+        <p>Explore red-cell compatibility and get a helpful estimate of when you may next donate.</p>
+        <div class="helper-note"><span>i</span><p><strong>Important:</strong> This is an educational guide for whole-blood donation. A blood bank must confirm every transfusion match and final donor eligibility.</p></div>
+      </div>
+      <div class="helper-card">
+        <div class="helper-tabs"><button class="helper-tab active" data-panel="compatibility" type="button">Compatibility</button><button class="helper-tab" data-panel="eligibility" type="button">Eligibility check</button></div>
+        <div class="helper-panel active" id="compatibility"><label>Your blood group<select id="compatibility-group" class="group-select"></select></label><div id="compatibility-result" class="compatibility-result"></div></div>
+        <div class="helper-panel" id="eligibility"><label>Last whole-blood donation<input id="eligibility-date" type="date"></label><button id="eligibility-button" class="check-button" type="button">Check my estimated date <span>→</span></button><div id="eligibility-result" class="eligibility-result">Enter a date to see your estimated donation timing.</div></div>
+      </div>
+    </section>
+    <section class="join-section" id="donate">
+      <div class="join-copy">
+        <p class="eyebrow">GIVE THE GIFT OF LIFE</p><h2>Ready to make a difference?</h2>
+        <p>Joining the directory takes less than a minute. Your details help people in your own community find support in an emergency.</p>
+        <div class="impact"><span>01</span><p><strong>Direct contact</strong><br>People searching can see your number and contact you.</p></div>
+        <div class="impact"><span>02</span><p><strong>Help locally</strong><br>Be visible to people in your district.</p></div>
+      </div>
+      <form id="donor-form" class="donor-form">
+        <h3>Join as a donor</h3><p class="form-note">Fields marked * are required</p>
+        <div class="two-cols">
+          <label>Full name *<input name="name" required placeholder="Your full name"></label>
+          <label>Phone number *<input name="phone" required placeholder="01XXXXXXXXX" autocomplete="tel"></label>
+        </div>
+        <div class="two-cols">
+          <label>Blood group *<select name="bloodGroup" class="group-select" required></select></label>
+          <label>District *<select name="district" class="district-select" required></select></label>
+        </div>
+        <label>Subdistrict *<select name="subdistrict" class="subdistrict-select" required disabled></select></label>
+        <label>Last donation date <input type="date" name="lastDonation"></label>
+        <p class="privacy-note">By registering, your phone number will be visible in donor search results so people who need blood can contact you.</p>
+        <button class="primary-button full" type="submit">Add me to the directory <span>→</span></button>
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer><a class="brand" href="#top"><span>♥</span> BloodLink</a><p>Connecting kindness with urgency.</p><p>© 2026 BloodLink</p></footer>
+  <script src="app.js"></script>
+  <script src="donor-prompt.js"></script>
+</body>
+</html>
