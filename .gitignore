@@ -1,8 +1,8 @@
 # Real environment variables and credentials
-.env
-.env.local
-.env.*.local
+.env*
+!.env.example
 
-# Dependencies and local operating-system files
+# Dependencies, Vercel local metadata, and operating-system files
 node_modules/
+.vercel/
 .DS_Store

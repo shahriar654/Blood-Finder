@@ -28,6 +28,24 @@ function json(res, status, body) {
 }
 
 function readBody(req) {
+  let parsedBody;
+  try {
+    parsedBody = req.body;
+  } catch {
+    return Promise.reject(new Error('Invalid JSON'));
+  }
+  if (parsedBody !== undefined) {
+    if (parsedBody && typeof parsedBody === 'object' && !Buffer.isBuffer(parsedBody)) {
+      return Promise.resolve(parsedBody);
+    }
+    if (parsedBody === null) return Promise.resolve({});
+    const raw = Buffer.isBuffer(parsedBody) ? parsedBody.toString('utf8') : String(parsedBody);
+    try {
+      return Promise.resolve(JSON.parse(raw || '{}'));
+    } catch {
+      return Promise.reject(new Error('Invalid JSON'));
+    }
+  }
   return new Promise((resolve, reject) => {
     let body = '';
     req.on('data', chunk => {
@@ -152,11 +170,11 @@ async function requests(req, res) {
   return json(res, 405, { message: 'Method not allowed.' });
 }
 
-const server = http.createServer(async (req, res) => {
+async function handleRequest(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
   if (url.pathname === '/api/donors' || url.pathname === '/api/requests') {
     if (!supabaseUrl || !supabaseSecret) {
-      return json(res, 500, { message: 'Supabase is not configured. Add the server-only values to .env.' });
+      return json(res, 500, { message: 'Supabase is not configured. Add SUPABASE_URL and SUPABASE_SECRET_KEY to the server environment.' });
     }
     try {
       return url.pathname === '/api/donors'
@@ -192,6 +210,10 @@ const server = http.createServer(async (req, res) => {
     });
     res.end(content);
   });
-});
+}
 
-server.listen(PORT, () => console.log(`Blood Finder running at http://localhost:${PORT}`));
+module.exports = handleRequest;
+
+if (require.main === module) {
+  http.createServer(handleRequest).listen(PORT, () => console.log(`Blood Finder running at http://localhost:${PORT}`));
+}

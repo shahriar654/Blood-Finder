@@ -12,24 +12,30 @@ Donors are stored in the Supabase `donors` table once the Supabase setup below i
 
 ## Supabase environment setup
 
-The project includes `.env.example` as a safe template. Copy it to a new file named `.env`, then fill in your own values:
+For local development, create a `.env` file with your own values. This file is ignored by Git:
 
 ```text
 SUPABASE_URL=https://your-project-ref.supabase.co
-SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
-SUPABASE_SECRET_KEY=sb_secret_...
+SUPABASE_SECRET_KEY=your-server-side-secret-key
 ```
 
 - `SUPABASE_URL`: identifies your Supabase project.
-- `SUPABASE_PUBLISHABLE_KEY`: may be used by browser code, but only with Row Level Security (RLS) configured in Supabase.
-- `SUPABASE_SECRET_KEY`: only belongs in server-side code. It bypasses RLS, so never paste it into frontend files, share it, or commit `.env` to Git.
+- `SUPABASE_SECRET_KEY`: used only by the server. It bypasses Row Level Security (RLS), so never place it in browser code or commit a real value to Git. This app does not need a Supabase publishable key in its frontend.
 
-`.env` is already ignored by Git. Do not remove it from `.gitignore`.
+Real `.env*` files are ignored by Git. For Vercel, enter these values in Project Settings rather than adding them to repository files.
+
+## Deploy to Vercel from GitHub
+
+1. Push the project to GitHub and import that repository in Vercel. Use the repository root as the Root Directory and select the **Other** framework preset. The included `vercel.json` skips a framework build and publishes `public/` as the static site output; Vercel discovers the serverless functions in the root `api/` directory. See [Vercel Node.js Functions](https://vercel.com/docs/functions/runtimes/node-js) and [Vercel project configuration](https://vercel.com/docs/project-configuration/vercel-json).
+2. In **Vercel → Project → Settings → Environment Variables**, add `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Use your Supabase project URL (without `/rest/v1`) for `SUPABASE_URL`; enter the secret key as a server-side environment variable and mark it sensitive if that option is available. Select the Production and Preview environments you need. Never add this secret to a `NEXT_PUBLIC_*` variable or any browser file. See [Vercel environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables).
+3. Deploy from the connected GitHub branch. After adding or changing environment variables, trigger a new deployment so the functions receive the new values.
+
+The `.env` file is for local development only. It is not uploaded to GitHub or used to configure Vercel; Vercel receives its values from the project settings.
 
 ## Connect the live donor database
 
 1. In Supabase Dashboard, open **SQL Editor** and run [supabase-schema.sql](./supabase-schema.sql). It creates the `donors` table and its search index if they do not already exist.
-2. Keep `SUPABASE_SECRET_KEY` only in `.env`. The Node server uses it for database requests and never sends it to the browser.
+2. For local runs, keep `SUPABASE_SECRET_KEY` in `.env`; for Vercel, configure it in Project Settings as described above. The API functions use it server-side and never send it to the browser.
 3. Start the app with `npm start`. Registration sends `POST /api/donors` to insert a new row; donor search sends `GET /api/donors` to retrieve live rows.
 
 The expected `donors` columns are: `id`, `name`, `blood_group`, `district`, `subdistrict`, `phone`, `last_donation`, `available`, and `created_at`.
@@ -38,8 +44,8 @@ The expected `donors` columns are: `id`, `name`, `blood_group`, `district`, `sub
 
 - Add more districts/subdistricts in `public/app.js` under the `locations` object.
 - Add a new page inside `public`, then link it from `public/index.html`.
-- Add endpoints in `server.js` (for example, editing availability or donor removal).
-- When you are ready for multi-user deployment, replace the JSON read/write functions in `server.js` with a database such as PostgreSQL or MongoDB.
+- Add new API route logic in `server.js`, then expose the route through a matching function in `api/` for Vercel.
+- Donor and urgent-request data are already stored in Supabase; keep all privileged database operations on the server.
 
 No authentication is included, as requested. Donor phone numbers are shown in public search results; before public launch, obtain donor consent and add verification/moderation.
 
