@@ -44,11 +44,13 @@
         <label>Area / subdistrict <select name="subdistrict" id="registration-subdistrict" disabled></select></label>
         <label>Last donation date <input type="date" name="lastDonation"></label>
         <p class="privacy-note">By registering, your phone number will be visible in donor search results so people who need blood can contact you.</p>
+        <div id="turnstile-registration"></div>
         <button class="primary-button full" type="submit">Add me to the directory <span>→</span></button>
         <p id="registration-message" class="form-message" aria-live="polite"></p>
       </form>
     </section>
   </main>
+  <script src="turnstile.js"></script>
   <script src="register.js"></script>
 </body>
 </html>

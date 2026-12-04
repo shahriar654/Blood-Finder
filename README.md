@@ -17,6 +17,8 @@ For local development, create a `.env` file with your own values. This file is i
 ```text
 SUPABASE_URL=https://your-project-ref.supabase.co
 SUPABASE_SECRET_KEY=your-server-side-secret-key
+TURNSTILE_SITE_KEY=your-cloudflare-turnstile-site-key
+TURNSTILE_SECRET_KEY=your-cloudflare-turnstile-secret-key
 ```
 
 - `SUPABASE_URL`: identifies your Supabase project.
@@ -26,11 +28,19 @@ Real `.env*` files are ignored by Git. For Vercel, enter these values in Project
 
 ## Deploy to Vercel from GitHub
 
-1. Push the project to GitHub and import that repository in Vercel. Use the repository root as the Root Directory and select the **Other** framework preset. The included `vercel.json` skips a framework build and publishes `public/` as the static site output; Vercel discovers the serverless functions in the root `api/` directory. See [Vercel Node.js Functions](https://vercel.com/docs/functions/runtimes/node-js) and [Vercel project configuration](https://vercel.com/docs/project-configuration/vercel-json).
-2. In **Vercel → Project → Settings → Environment Variables**, add `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. Use your Supabase project URL (without `/rest/v1`) for `SUPABASE_URL`; enter the secret key as a server-side environment variable and mark it sensitive if that option is available. Select the Production and Preview environments you need. Never add this secret to a `NEXT_PUBLIC_*` variable or any browser file. See [Vercel environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables).
+1. Push the project to GitHub and import that repository in Vercel. Use the repository root as the Root Directory and select the **Other** framework preset. `vercel.json` sets `public/` as the static output directory; Vercel discovers serverless functions in the root `api/` directory. Do not set the Root Directory to `public`. See [Vercel Node.js Functions](https://vercel.com/docs/functions/runtimes/node-js) and [Vercel project configuration](https://vercel.com/docs/project-configuration/vercel-json).
+2. In **Vercel → Project → Settings → Environment Variables**, add `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `TURNSTILE_SITE_KEY`, and `TURNSTILE_SECRET_KEY`. Use your Supabase project URL (without `/rest/v1`) for `SUPABASE_URL`; keep both secret keys server-side and mark them sensitive if that option is available. Select the Production and Preview environments you need. See [Vercel environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables).
 3. Deploy from the connected GitHub branch. After adding or changing environment variables, trigger a new deployment so the functions receive the new values.
 
 The `.env` file is for local development only. It is not uploaded to GitHub or used to configure Vercel; Vercel receives its values from the project settings.
+
+## Bot protection with Cloudflare Turnstile
+
+1. Create a widget in the [Cloudflare Turnstile dashboard](https://dash.cloudflare.com/?to=/:account/turnstile). Add your production hostname and, for local testing, `localhost` (and `127.0.0.1` if you use that address) to the widget's allowed hostnames.
+2. Copy the widget's **site key** into `TURNSTILE_SITE_KEY` and its **secret key** into `TURNSTILE_SECRET_KEY`. Set both locally in your ignored `.env` file and in Vercel Project Settings → Environment Variables for the environments you deploy. Never commit either real key; the site key is public and is served to the browser by `/api/config`, while the secret stays server-side.
+3. Reload the app after configuring the keys. Donor registration on the homepage and registration page, and urgent-request posting, run the challenge at submit time. The API verifies each token with Cloudflare Siteverify and checks the expected action before writing to Supabase. Missing or invalid verification is rejected; if the server secret is missing or Cloudflare is unavailable, submissions fail closed rather than bypassing protection.
+
+Turnstile tokens are single-use and expire after five minutes. The forms request a fresh token for each submission. See Cloudflare's [getting started guide](https://developers.cloudflare.com/turnstile/get-started/), [client-side rendering guide](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/), and [server-side validation guide](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/).
 
 ## Connect the live donor database
 

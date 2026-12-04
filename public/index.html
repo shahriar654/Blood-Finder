@@ -87,12 +87,14 @@
         <label>Subdistrict *<select name="subdistrict" class="subdistrict-select" required disabled></select></label>
         <label>Last donation date <input type="date" name="lastDonation"></label>
         <p class="privacy-note">By registering, your phone number will be visible in donor search results so people who need blood can contact you.</p>
+        <div id="turnstile-donor"></div>
         <button class="primary-button full" type="submit">Add me to the directory <span>→</span></button>
         <p id="form-message" class="form-message" aria-live="polite"></p>
       </form>
     </section>
   </main>
   <footer><a class="brand" href="#top"><span>♥</span> BloodLink</a><p>Connecting kindness with urgency.</p><p>© 2026 BloodLink</p></footer>
+  <script src="turnstile.js"></script>
   <script src="app.js"></script>
   <script src="donor-prompt.js"></script>
 </body>

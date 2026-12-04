@@ -227,12 +227,14 @@ donorForm.addEventListener('submit', async event => {
   const message = document.querySelector('#form-message');
   const button = donorForm.querySelector('button');
   button.disabled = true;
-  button.textContent = 'Saving...';
+  button.textContent = 'Verifying and saving...';
   try {
+    const payload = Object.fromEntries(new FormData(donorForm));
+    payload.turnstileToken = await window.BloodlinkTurnstile.getToken('#turnstile-donor', 'donor_registration');
     const response = await fetch('/api/donors', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(donorForm)))
+      body: JSON.stringify(payload)
     });
     await readApiJson(response);
     message.className = 'form-message success';
@@ -244,6 +246,7 @@ donorForm.addEventListener('submit', async event => {
     message.className = 'form-message error';
     message.textContent = error.message || 'Something went wrong. Please try again.';
   } finally {
+    window.BloodlinkTurnstile.reset('#turnstile-donor');
     button.disabled = false;
     button.innerHTML = 'Add me to the directory <span>→</span>';
   }

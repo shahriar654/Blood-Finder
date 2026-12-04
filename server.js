@@ -76,6 +76,31 @@ async function db(endpoint, options = {}) {
   return body;
 }
 
+async function verifyTurnstile(token, expectedAction) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return { status: 503, message: 'Human verification is not configured. Add TURNSTILE_SECRET_KEY to the server environment.' };
+  if (typeof token !== 'string' || !token.trim() || token.length > 2048) {
+    return { status: 400, message: 'Please complete the human-verification check and try again.' };
+  }
+
+  try {
+    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ secret, response: token.trim() })
+    });
+    if (!response.ok) throw new Error('Siteverify returned an unsuccessful response.');
+    const result = await response.json();
+    if (!result.success || result.action !== expectedAction) {
+      return { status: 403, message: 'Human verification failed. Please try again.' };
+    }
+    return null;
+  } catch {
+    console.error('Turnstile Siteverify request failed.');
+    return { status: 503, message: 'Human verification is temporarily unavailable. Please try again shortly.' };
+  }
+}
+
 function mapDonor(row) {
   return {
     id: row.id,
@@ -119,6 +144,8 @@ async function donors(req, res, url) {
     if (['name', 'phone', 'bloodGroup', 'district'].some(key => !String(donor[key] || '').trim())) {
       return json(res, 400, { message: 'Please complete all required fields.' });
     }
+    const verificationError = await verifyTurnstile(donor.turnstileToken, 'donor_registration');
+    if (verificationError) return json(res, verificationError.status, { message: verificationError.message });
     const records = await db('donors', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
@@ -153,6 +180,8 @@ async function requests(req, res) {
     if (['patientArea', 'bloodGroup', 'hospital', 'contact'].some(key => !String(request[key] || '').trim())) {
       return json(res, 400, { message: 'Please complete all required fields.' });
     }
+    const verificationError = await verifyTurnstile(request.turnstileToken, 'urgent_request');
+    if (verificationError) return json(res, verificationError.status, { message: verificationError.message });
     const records = await db('requests', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
@@ -172,6 +201,11 @@ async function requests(req, res) {
 
 async function handleRequest(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
+  if (url.pathname === '/api/config') {
+    if (req.method !== 'GET') return json(res, 405, { message: 'Method not allowed.' });
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end(JSON.stringify({ turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || '' }));
+  }
   if (url.pathname === '/api/donors' || url.pathname === '/api/requests') {
     if (!supabaseUrl || !supabaseSecret) {
       return json(res, 500, { message: 'Supabase is not configured. Add SUPABASE_URL and SUPABASE_SECRET_KEY to the server environment.' });

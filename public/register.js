@@ -35,9 +35,11 @@ district.addEventListener('change', () => { const areas = locations[district.val
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const button = form.querySelector('button');
-  button.disabled = true; button.textContent = 'Saving...';
+  button.disabled = true; button.textContent = 'Verifying and saving...';
   try {
-    const response = await fetch('/api/donors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+    const payload = Object.fromEntries(new FormData(form));
+    payload.turnstileToken = await window.BloodlinkTurnstile.getToken('#turnstile-registration', 'donor_registration');
+    const response = await fetch('/api/donors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     await readApiJson(response);
     message.className = 'form-message success';
     message.textContent = 'You’re listed. Searchers can see your phone number and contact you directly.';
@@ -47,6 +49,7 @@ form.addEventListener('submit', async event => {
     message.className = 'form-message error';
     message.textContent = error.message || 'Something went wrong. Please try again.';
   } finally {
+    window.BloodlinkTurnstile.reset('#turnstile-registration');
     button.disabled = false;
     button.innerHTML = 'Add me to the directory <span>→</span>';
   }
