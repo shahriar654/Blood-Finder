@@ -1,0 +1,426 @@
+/* Shared responsive layout refinements for phone, tablet, and desktop widths. */
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (min-width: 761px) and (max-width: 1040px) {
+  .nav {
+    padding-inline: clamp(20px, 3vw, 34px);
+    gap: 16px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(245px, .9fr);
+    gap: 18px;
+    padding: clamp(42px, 5vw, 58px) clamp(34px, 5vw, 54px);
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 5.2vw, 56px);
+  }
+
+  .search-section {
+    padding-inline: 24px;
+  }
+
+  .search-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-button {
+    grid-column: 1 / -1;
+  }
+
+  .donor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .join-section {
+    gap: clamp(28px, 4vw, 44px);
+    padding-inline: 32px;
+  }
+
+  .helper-section {
+    gap: 34px;
+    margin-inline: 24px;
+    padding: 40px;
+  }
+
+  .register-main {
+    gap: clamp(28px, 4vw, 48px);
+    padding-inline: 24px;
+  }
+
+  .urgent-layout {
+    grid-template-columns: minmax(275px, .8fr) minmax(0, 1.2fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 116px;
+  }
+
+  [id] {
+    scroll-margin-top: 116px;
+  }
+
+  .nav {
+    height: auto;
+    min-height: 68px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 10px 16px 8px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .nav nav {
+    order: 3;
+    display: flex;
+    flex: 1 0 100%;
+    min-width: 0;
+    gap: 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 1px 1px 3px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nav nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav nav a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    min-height: 44px;
+    align-items: center;
+    padding: 8px 11px;
+    border: 1px solid #eee2e2;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .9);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .nav nav a::after {
+    display: none;
+  }
+
+  .nav-button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: 12px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .hero {
+    margin: 12px 12px 40px;
+    padding: 36px 22px;
+    border-radius: 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 10.2vw, 3.2rem);
+    letter-spacing: -1.6px;
+  }
+
+  .hero-art {
+    height: 215px;
+    min-width: 0;
+    margin-top: 14px;
+  }
+
+  .drop {
+    width: 138px;
+    height: 138px;
+    font-size: 54px;
+  }
+
+  .pulse-one {
+    width: 225px;
+    height: 225px;
+  }
+
+  .pulse-two {
+    width: 286px;
+    height: 286px;
+  }
+
+  .art-caption {
+    right: 0;
+    bottom: 0;
+    max-width: 220px;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .search-section {
+    margin-bottom: 58px;
+    padding-inline: 14px;
+  }
+
+  .section-title h2,
+  .join-copy h2 {
+    font-size: clamp(29px, 8vw, 34px);
+  }
+
+  .section-title > p:last-child {
+    line-height: 1.6;
+  }
+
+  .search-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 22px 0 18px;
+    padding: 15px;
+  }
+
+  input,
+  select {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .search-button,
+  .check-button {
+    min-height: 48px;
+  }
+
+  .results-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .live {
+    align-self: flex-start;
+  }
+
+  .donor-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .donor-card {
+    min-width: 0;
+  }
+
+  .donor-bottom {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 12px;
+  }
+
+  .contact-action,
+  .share,
+  .check-button,
+  .primary-button {
+    min-height: 44px;
+  }
+
+  .join-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 27px;
+    padding: 42px 16px;
+  }
+
+  .donor-form {
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .two-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .helper-section {
+    margin: 0 14px 44px;
+    padding: 24px 17px;
+  }
+
+  .helper-card {
+    min-width: 0;
+    padding: 18px 14px;
+  }
+
+  .helper-tabs {
+    gap: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .helper-tab {
+    flex: 0 0 auto;
+    min-height: 44px;
+    margin-right: 0;
+    white-space: nowrap;
+  }
+
+  .compatibility-result,
+  .eligibility-result {
+    padding: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .register-main {
+    display: block;
+    margin: 18px auto 48px;
+    padding-inline: 16px;
+  }
+
+  .register-intro {
+    margin-bottom: 26px;
+  }
+
+  .register-intro h1 {
+    font-size: clamp(34px, 9vw, 42px);
+  }
+
+  .register-card {
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .urgent-hero {
+    margin: 12px 12px 28px;
+    padding: 35px 22px;
+  }
+
+  .urgent-layout {
+    display: block;
+    margin: 0 14px 44px;
+    padding: 0;
+  }
+
+  .request-form-card {
+    min-width: 0;
+    margin-bottom: 30px;
+    padding: 20px 16px;
+  }
+
+  .feed-section {
+    min-width: 0;
+  }
+
+  .feed-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .feed-heading .live {
+    margin-left: auto;
+  }
+
+  .request-card {
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .share-row {
+    flex-wrap: wrap;
+  }
+
+  .share-row .share {
+    flex: 1 1 130px;
+    min-height: 44px;
+    text-align: center;
+  }
+
+  footer {
+    gap: 9px;
+    padding: 24px 16px;
+    text-align: center;
+  }
+
+  .donor-prompt {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav {
+    padding-inline: 12px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .nav-button {
+    padding-inline: 9px;
+    font-size: 11px;
+  }
+
+  .nav nav {
+    gap: 5px;
+  }
+
+  .nav nav a {
+    padding-inline: 9px;
+    font-size: 11px;
+  }
+
+  .hero {
+    padding: 32px 18px;
+  }
+
+  .hero-art {
+    height: 195px;
+  }
+
+  .drop {
+    width: 128px;
+    height: 128px;
+  }
+
+  .pulse-one {
+    width: 208px;
+    height: 208px;
+  }
+
+  .pulse-two {
+    width: 264px;
+    height: 264px;
+  }
+
+  .art-caption {
+    max-width: 178px;
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .search-section {
+    padding-inline: 12px;
+  }
+
+  .donor-form,
+  .register-card {
+    padding: 17px;
+  }
+
+  .helper-section {
+    padding: 21px 14px;
+  }
+
+  .request-card h3 {
+    margin-right: 60px;
+  }
+}

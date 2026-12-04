@@ -6,6 +6,17 @@ const subdistrict = document.querySelector('#registration-subdistrict');
 const form = document.querySelector('#registration-form');
 const message = document.querySelector('#registration-message');
 function fill(select, items, placeholder) { select.innerHTML = `<option value="">${placeholder}</option>` + items.map(item => `<option value="${item}">${item}</option>`).join(''); }
+async function readApiJson(response) {
+  const body = await response.text();
+  let data;
+  try { data = body ? JSON.parse(body) : {}; }
+  catch {
+    if (response.status === 404) throw new Error('The donor API route was not found (HTTP 404). In Vercel, set the project Root Directory to the repository root (not the public folder), then redeploy a commit that includes api/donors.js.');
+    throw new Error(`The donor API returned a non-JSON response (HTTP ${response.status}). Check the Vercel deployment and function logs.`);
+  }
+  if (!response.ok) throw new Error(data.message || `Registration failed (HTTP ${response.status}).`);
+  return data;
+}
 function showShareInvite() {
   if (document.querySelector('#donor-share-invite')) return;
   const registrationUrl = new URL('register.html', window.location.href).href;
@@ -27,8 +38,7 @@ form.addEventListener('submit', async event => {
   button.disabled = true; button.textContent = 'Saving...';
   try {
     const response = await fetch('/api/donors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.message);
+    await readApiJson(response);
     message.className = 'form-message success';
     message.textContent = 'You’re listed. Searchers can see your phone number and contact you directly.';
     form.reset(); fill(subdistrict, [], 'Select district first'); subdistrict.disabled = true;

@@ -25,6 +25,18 @@ const resultSummary = document.querySelector('#result-summary');
 const LAST_FILTERS_KEY = 'bloodlink-last-donor-search-v1';
 const LAST_RESULTS_KEY = 'bloodlink-last-donor-results-v1';
 
+async function readApiJson(response) {
+  const body = await response.text();
+  let data;
+  try { data = body ? JSON.parse(body) : {}; }
+  catch {
+    if (response.status === 404) throw new Error('The donor API route was not found (HTTP 404). In Vercel, set the project Root Directory to the repository root (not the public folder), then redeploy a commit that includes api/donors.js.');
+    throw new Error(`The donor API returned a non-JSON response (HTTP ${response.status}). Check the Vercel deployment and function logs.`);
+  }
+  if (!response.ok) throw new Error(data.message || `The donor request failed (HTTP ${response.status}).`);
+  return data;
+}
+
 function fill(select, items, placeholder) {
   select.innerHTML = `<option value="">${placeholder}</option>${items.map(item => `<option value="${item}">${item}</option>`).join('')}`;
 }
@@ -167,8 +179,7 @@ async function loadDonors() {
   const query = new URLSearchParams(filters);
   try {
     const response = await fetch(`/api/donors?${query}`);
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.message || 'Could not load donors. Please try again.');
+    const data = await readApiJson(response);
     if (!Array.isArray(data)) throw new Error(data.message || 'The donor service returned an unexpected response.');
 
     render(data);
@@ -223,8 +234,7 @@ donorForm.addEventListener('submit', async event => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(Object.fromEntries(new FormData(donorForm)))
     });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.message);
+    await readApiJson(response);
     message.className = 'form-message success';
     message.textContent = 'You’re in the directory. Searchers can see your phone number and contact you directly.';
     donorForm.reset();
