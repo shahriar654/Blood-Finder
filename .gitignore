@@ -1,6 +1,10 @@
 # Real environment variables and credentials
 .env*
-!.env.example
+
+# User-requested files kept local and excluded from commits
+.env.example
+supabase-requests.sql
+supabase-schema.sql
 
 # Dependencies, Vercel local metadata, and operating-system files
 node_modules/
