@@ -13,6 +13,17 @@
   <link rel="stylesheet" href="responsive.css">
 </head>
 <body>
+  <div class="verification-gate" id="verification-gate" role="dialog" aria-modal="true" aria-labelledby="verification-title">
+    <section class="verification-card">
+      <p class="eyebrow">SECURE ENTRY</p>
+      <h2 id="verification-title">One quick check before you continue</h2>
+      <p>We verify visitors when they enter. Your session lasts up to four hours, so you won’t need another check for every form.</p>
+      <div id="turnstile-entry"></div>
+      <p id="verification-status" role="status" aria-live="polite">Checking your verification session…</p>
+      <button class="search-button verification-retry" id="verification-retry" type="button" hidden>Try again</button>
+      <noscript><p class="verification-noscript">Please enable JavaScript to complete the security check.</p></noscript>
+    </section>
+  </div>
   <header class="nav">
     <a class="brand" href="index.html"><span>♥</span> BloodLink</a>
     <nav><a href="index.html#find">Find blood</a><a href="index.html#helper">Donation helper</a></nav>
@@ -44,13 +55,13 @@
         <label>Area / subdistrict <select name="subdistrict" id="registration-subdistrict" disabled></select></label>
         <label>Last donation date <input type="date" name="lastDonation"></label>
         <p class="privacy-note">By registering, your phone number will be visible in donor search results so people who need blood can contact you.</p>
-        <div id="turnstile-registration"></div>
         <button class="primary-button full" type="submit">Add me to the directory <span>→</span></button>
         <p id="registration-message" class="form-message" aria-live="polite"></p>
       </form>
     </section>
   </main>
   <script src="turnstile.js"></script>
+  <script src="entry-verification.js"></script>
   <script src="register.js"></script>
 </body>
 </html>

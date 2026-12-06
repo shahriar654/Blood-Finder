@@ -227,10 +227,9 @@ donorForm.addEventListener('submit', async event => {
   const message = document.querySelector('#form-message');
   const button = donorForm.querySelector('button');
   button.disabled = true;
-  button.textContent = 'Verifying and saving...';
+  button.textContent = 'Saving...';
   try {
     const payload = Object.fromEntries(new FormData(donorForm));
-    payload.turnstileToken = await window.BloodlinkTurnstile.getToken('#turnstile-donor', 'donor_registration');
     await window.BloodlinkTurnstile.withTimeout(async signal => {
       const response = await fetch('/api/donors', {
         method: 'POST',
@@ -249,7 +248,6 @@ donorForm.addEventListener('submit', async event => {
     message.className = 'form-message error';
     message.textContent = error.message || 'Something went wrong. Please try again.';
   } finally {
-    window.BloodlinkTurnstile.reset('#turnstile-donor');
     button.disabled = false;
     button.innerHTML = 'Add me to the directory <span>→</span>';
   }

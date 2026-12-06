@@ -9,6 +9,10 @@
     if (dialog.open) dialog.close();
   }
 
+  function showInvitation() {
+    if (!dialog.open) dialog.showModal();
+  }
+
   closeButton.addEventListener('click', dismiss);
   laterButton.addEventListener('click', dismiss);
   dialog.addEventListener('cancel', event => {
@@ -19,6 +23,10 @@
     if (event.target === dialog) dismiss();
   });
 
-  // Show the invitation each time the homepage is loaded, including refreshes.
-  dialog.showModal();
+  // Keep the invitation behind the security gate, then show it after verified entry.
+  if (document.querySelector('#verification-gate')) {
+    window.addEventListener('bloodlink:entry-verified', showInvitation, { once: true });
+  } else {
+    showInvitation();
+  }
 })();

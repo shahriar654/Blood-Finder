@@ -30,3 +30,11 @@ footer{border-top:1px solid rgba(232,221,221,.8);color:#82767d}footer .brand{col
 /* Keep the modal close control anchored in its corner, clear of the invitation copy. */
 .donor-prompt-close{position:absolute;top:12px;right:12px;z-index:3;display:grid;place-items:center;width:40px;height:40px;padding:0;overflow:visible;border-radius:50%;font:24px/1 'DM Sans',sans-serif;line-height:1}
 .donor-prompt-close:focus-visible{outline:3px solid rgba(200,59,75,.32);outline-offset:3px;box-shadow:0 0 0 2px rgba(255,250,248,.95)}
+
+
+/* Platform-entry human verification overlay */
+.verification-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(35,22,31,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.verification-card{width:min(100%,440px);padding:clamp(25px,6vw,38px);border:1px solid rgba(255,255,255,.8);border-radius:22px;background:#fffaf8;box-shadow:0 28px 90px rgba(25,12,20,.3);text-align:center;animation:dialog-in .28s cubic-bezier(.2,.75,.25,1) both}
+.verification-card .eyebrow{margin:0 0 10px;font-size:11px;font-weight:700}.verification-card h2{margin:0 0 12px;color:var(--deep);font-family:'Playfair Display',serif;font-size:clamp(25px,6vw,31px);line-height:1.2;letter-spacing:-.5px}.verification-card>p:not(.eyebrow){color:#6f6068;font-size:14px;line-height:1.65}.verification-card #verification-status{min-height:24px;margin:14px 0 0;color:#665761;font-size:13px}
+#turnstile-entry{display:flex;justify-content:center;min-height:4px}.verification-retry{min-height:42px;margin-top:12px;padding:0 20px;cursor:pointer}.verification-retry[hidden]{display:none}.verification-noscript{border-radius:9px;background:#fff0ed;padding:10px;color:#a92d3e;font-size:13px}
+:where(.verification-gate button):focus-visible{outline:3px solid rgba(200,59,75,.4);outline-offset:3px}

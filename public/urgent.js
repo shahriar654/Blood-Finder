@@ -49,10 +49,9 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   const button = form.querySelector('button');
   button.disabled = true;
-  button.textContent = 'Verifying and posting...';
+  button.textContent = 'Posting...';
   try {
     const payload = Object.fromEntries(new FormData(form));
-    payload.turnstileToken = await window.BloodlinkTurnstile.getToken('#turnstile-request', 'urgent_request');
     await window.BloodlinkTurnstile.withTimeout(async signal => {
       const response = await fetch('/api/requests', {
         method: 'POST',
@@ -71,7 +70,6 @@ form.addEventListener('submit', async event => {
     message.className = 'form-message error';
     message.textContent = error.message || 'Unable to post the request.';
   } finally {
-    window.BloodlinkTurnstile.reset('#turnstile-request');
     button.disabled = false;
     button.innerHTML = 'Post to urgent needs <span>→</span>';
   }

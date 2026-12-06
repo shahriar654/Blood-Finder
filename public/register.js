@@ -35,10 +35,9 @@ district.addEventListener('change', () => { const areas = locations[district.val
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const button = form.querySelector('button');
-  button.disabled = true; button.textContent = 'Verifying and saving...';
+  button.disabled = true; button.textContent = 'Saving...';
   try {
     const payload = Object.fromEntries(new FormData(form));
-    payload.turnstileToken = await window.BloodlinkTurnstile.getToken('#turnstile-registration', 'donor_registration');
     await window.BloodlinkTurnstile.withTimeout(async signal => {
       const response = await fetch('/api/donors', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal });
       await readApiJson(response);
@@ -51,7 +50,6 @@ form.addEventListener('submit', async event => {
     message.className = 'form-message error';
     message.textContent = error.message || 'Something went wrong. Please try again.';
   } finally {
-    window.BloodlinkTurnstile.reset('#turnstile-registration');
     button.disabled = false;
     button.innerHTML = 'Add me to the directory <span>→</span>';
   }
