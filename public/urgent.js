@@ -53,13 +53,16 @@ form.addEventListener('submit', async event => {
   try {
     const payload = Object.fromEntries(new FormData(form));
     payload.turnstileToken = await window.BloodlinkTurnstile.getToken('#turnstile-request', 'urgent_request');
-    const response = await fetch('/api/requests', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.message || `Unable to post the request (HTTP ${response.status}).`);
+    await window.BloodlinkTurnstile.withTimeout(async signal => {
+      const response = await fetch('/api/requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.message || `Unable to post the request (HTTP ${response.status}).`);
+    }, 25000, 'The server took too long to reply. Check the urgent-needs feed before retrying, as the request may already have been posted.');
     message.className = 'form-message success';
     message.textContent = 'Your urgent request is now visible to the community.';
     form.reset();

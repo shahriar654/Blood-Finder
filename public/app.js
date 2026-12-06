@@ -231,12 +231,15 @@ donorForm.addEventListener('submit', async event => {
   try {
     const payload = Object.fromEntries(new FormData(donorForm));
     payload.turnstileToken = await window.BloodlinkTurnstile.getToken('#turnstile-donor', 'donor_registration');
-    const response = await fetch('/api/donors', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    await readApiJson(response);
+    await window.BloodlinkTurnstile.withTimeout(async signal => {
+      const response = await fetch('/api/donors', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal
+      });
+      await readApiJson(response);
+    }, 25000, 'The server took too long to reply. Check the donor directory before retrying, as your registration may already have succeeded.');
     message.className = 'form-message success';
     message.textContent = 'You’re in the directory. Searchers can see your phone number and contact you directly.';
     donorForm.reset();
