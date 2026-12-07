@@ -58,21 +58,43 @@
 
   function waitUntilReady(timeoutMs = 5000) {
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error('The verification service did not become ready. Please try again.')), timeoutMs);
-      try {
-        window.turnstile.ready(() => {
-          clearTimeout(timer);
-          resolve();
-        });
-      } catch {
+      let settled = false;
+      let registered = false;
+      let lastError = '';
+      let pollTimer;
+      const finish = error => {
+        if (settled) return;
+        settled = true;
         clearTimeout(timer);
-        reject(new Error('The verification service could not start. Please try again.'));
-      }
+        clearTimeout(pollTimer);
+        if (error) reject(error);
+        else resolve();
+      };
+      const timer = setTimeout(() => {
+        const detail = lastError ? ` (${lastError})` : '';
+        finish(new Error(`The verification service did not become ready${detail}. Check that Cloudflare Turnstile is reachable and try again.`));
+      }, timeoutMs);
+      const checkReady = () => {
+        if (settled || registered) return;
+        const api = window.turnstile;
+        if (!api || typeof api.ready !== 'function') {
+          pollTimer = setTimeout(checkReady, 50);
+          return;
+        }
+        try {
+          api.ready(() => finish());
+          registered = true;
+        } catch (error) {
+          lastError = error?.message || 'Turnstile initialization failed';
+          pollTimer = setTimeout(checkReady, 50);
+        }
+      };
+      checkReady();
     });
   }
 
   function loadTurnstile() {
-    if (window.turnstile) return waitUntilReady();
+    if (window.turnstile && typeof window.turnstile.ready === 'function') return waitUntilReady();
     if (!scriptPromise) {
       scriptPromise = new Promise((resolve, reject) => {
         const script = document.createElement('script');
