@@ -112,8 +112,7 @@
         };
         const timer = setTimeout(() => finish(new Error('Loading the verification service took too long. Check your connection and try again.')), 12000);
         script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-        script.async = true;
-        script.defer = true;
+        script.async = false;
         script.onload = async () => {
           if (!window.turnstile) return finish(new Error('The verification service did not initialize. Please try again.'));
           try {
