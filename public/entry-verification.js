@@ -8,9 +8,14 @@
   const backgroundElements = Array.from(document.body.children).filter(element => element !== gate && element.tagName !== 'SCRIPT');
   backgroundElements.forEach(element => { element.inert = true; });
   const title = document.querySelector('#verification-title');
-  if (title) { title.tabIndex = -1; title.focus(); }
+  if (title) title.tabIndex = -1;
   let checking = false;
   let unlocked = false;
+
+  function showGate() {
+    gate.hidden = false;
+    if (title) title.focus();
+  }
 
   function unlock() {
     unlocked = true;
@@ -48,6 +53,7 @@
         return;
       }
 
+      showGate();
       status.textContent = 'Please complete the quick security check.';
       const token = await helper.getToken('#turnstile-entry', 'platform_entry');
       status.textContent = 'Confirming your check…';
@@ -59,6 +65,7 @@
       if (!result.verified) throw new Error('Your verification could not be confirmed. Please try again.');
       unlock();
     } catch (error) {
+      showGate();
       status.textContent = error.message || 'Human verification could not complete. Please try again.';
       retryButton.hidden = false;
       retryButton.focus();

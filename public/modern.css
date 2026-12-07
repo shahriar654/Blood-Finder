@@ -34,6 +34,7 @@ footer{border-top:1px solid rgba(232,221,221,.8);color:#82767d}footer .brand{col
 
 /* Platform-entry human verification overlay */
 .verification-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(35,22,31,.76);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.verification-gate[hidden]{display:none}
 .verification-card{width:min(100%,440px);padding:clamp(25px,6vw,38px);border:1px solid rgba(255,255,255,.8);border-radius:22px;background:#fffaf8;box-shadow:0 28px 90px rgba(25,12,20,.3);text-align:center;animation:dialog-in .28s cubic-bezier(.2,.75,.25,1) both}
 .verification-card .eyebrow{margin:0 0 10px;font-size:11px;font-weight:700}.verification-card h2{margin:0 0 12px;color:var(--deep);font-family:'Playfair Display',serif;font-size:clamp(25px,6vw,31px);line-height:1.2;letter-spacing:-.5px}.verification-card>p:not(.eyebrow){color:#6f6068;font-size:14px;line-height:1.65}.verification-card #verification-status{min-height:24px;margin:14px 0 0;color:#665761;font-size:13px}
 #turnstile-entry{display:flex;justify-content:center;min-height:4px}.verification-retry{min-height:42px;margin-top:12px;padding:0 20px;cursor:pointer}.verification-retry[hidden]{display:none}.verification-noscript{border-radius:9px;background:#fff0ed;padding:10px;color:#a92d3e;font-size:13px}
