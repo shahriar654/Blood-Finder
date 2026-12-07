@@ -94,7 +94,13 @@ async function verifyTurnstile(token, expectedAction) {
     });
     if (!response.ok) throw new Error('Siteverify returned an unsuccessful response.');
     const result = await response.json();
+    const errorCodes = Array.isArray(result['error-codes']) ? result['error-codes'] : [];
+    if (errorCodes.includes('invalid-input-secret') || errorCodes.includes('missing-input-secret')) {
+      console.error('Turnstile rejected the configured server secret:', errorCodes.join(', '));
+      return { status: 503, message: 'Human verification is misconfigured. Check that TURNSTILE_SECRET_KEY belongs to the same Cloudflare widget as TURNSTILE_SITE_KEY and is set for this Vercel environment, then redeploy.' };
+    }
     if (!result.success || result.action !== expectedAction) {
+      if (errorCodes.length) console.warn('Turnstile validation rejected a token:', errorCodes.join(', '));
       return { status: 403, message: 'Human verification failed. Please try again.' };
     }
     return null;

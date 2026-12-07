@@ -44,7 +44,7 @@
         const config = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(config.message || 'Could not load the human-verification settings.');
         if (!config.turnstileSiteKey) {
-          throw new Error('Human verification is not configured yet. Add TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY in Vercel, then reload this page.');
+          throw new Error('Human verification is not configured yet. Set TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY in your local .env file or deployment environment, then restart or redeploy and reload this page.');
         }
         return config.turnstileSiteKey;
       }, 10000, 'Loading verification settings took too long. Check your connection and try again.')
